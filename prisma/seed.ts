@@ -213,12 +213,26 @@ async function main() {
   console.log(`Seeded ${parts.length} parts (with OEM codes)`);
 
   const photos = [
-    { sku: 'BRG-6205', url: '/uploads/1777040557493-569142880.jpeg', isPrimary: false },
-    { sku: 'BRG-30205', url: '/uploads/1777040750879-877821533.jpeg', isPrimary: false },
-    { sku: 'BRG-30205', url: '/uploads/1777040995321-26819477.jpeg', isPrimary: true },
+    {
+      sku: 'BRG-6205',
+      url: '/uploads/fertilizers.webp',
+      isPrimary: false,
+    },
+    {
+      sku: 'BRG-30205',
+      url: '/uploads/garden-boots.jpg',
+      isPrimary: false,
+    },
+    {
+      sku: 'BRG-30205',
+      url: '/uploads/solar-panel.webp',
+      isPrimary: true,
+    },
   ];
   for (const ph of photos) {
-    const part = await prisma.part.findUniqueOrThrow({ where: { sku: ph.sku } });
+    const part = await prisma.part.findUniqueOrThrow({
+      where: { sku: ph.sku },
+    });
     const exists = await prisma.photo.findFirst({
       where: { partId: part.id, url: ph.url },
     });
@@ -228,7 +242,9 @@ async function main() {
       });
     }
   }
-  console.log(`Seeded ${photos.length} photo rows (files themselves only exist locally)`);
+  console.log(
+    `Seeded ${photos.length} photo rows (files themselves only exist locally)`,
+  );
 
   const machines = [
     { brand: 'John Deere', model: '6830', yearFrom: 2007, yearTo: 2012 },
@@ -247,15 +263,41 @@ async function main() {
   console.log(`Seeded ${machines.length} machines`);
 
   const compatibilities = [
-    { partSku: 'BRG-6206', machine: { brand: 'John Deere', model: '6830' }, note: 'Front axle' },
-    { partSku: 'BRG-6206', machine: { brand: 'John Deere', model: '7830' }, note: 'Front axle' },
-    { partSku: 'BRG-6206', machine: { brand: 'Massey Ferguson', model: '5455' }, note: null },
-    { partSku: 'FLT-OIL-JD', machine: { brand: 'John Deere', model: '6830' }, note: 'Engine oil filter' },
-    { partSku: 'FLT-OIL-JD', machine: { brand: 'John Deere', model: '7830' }, note: 'Engine oil filter' },
-    { partSku: 'BLT-V-A55', machine: { brand: 'New Holland', model: 'T6.140' }, note: 'Alternator belt' },
+    {
+      partSku: 'BRG-6206',
+      machine: { brand: 'John Deere', model: '6830' },
+      note: 'Front axle',
+    },
+    {
+      partSku: 'BRG-6206',
+      machine: { brand: 'John Deere', model: '7830' },
+      note: 'Front axle',
+    },
+    {
+      partSku: 'BRG-6206',
+      machine: { brand: 'Massey Ferguson', model: '5455' },
+      note: null,
+    },
+    {
+      partSku: 'FLT-OIL-JD',
+      machine: { brand: 'John Deere', model: '6830' },
+      note: 'Engine oil filter',
+    },
+    {
+      partSku: 'FLT-OIL-JD',
+      machine: { brand: 'John Deere', model: '7830' },
+      note: 'Engine oil filter',
+    },
+    {
+      partSku: 'BLT-V-A55',
+      machine: { brand: 'New Holland', model: 'T6.140' },
+      note: 'Alternator belt',
+    },
   ];
   for (const c of compatibilities) {
-    const part = await prisma.part.findUniqueOrThrow({ where: { sku: c.partSku } });
+    const part = await prisma.part.findUniqueOrThrow({
+      where: { sku: c.partSku },
+    });
     const machine = await prisma.machine.findUniqueOrThrow({
       where: { brand_model: c.machine },
     });
