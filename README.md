@@ -17,6 +17,13 @@ Express 4 + TypeScript, Prisma 7 over SQLite, JWT auth with rotating refresh tok
 Log in with `POST /api/auth/login`, click **Authorize**, paste the `accessToken` - then the
 admin-only endpoints are callable straight from the page.
 
+### Demo accounts
+
+| Role                | Email                 | Password                                                                              |
+| ------------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
+| ADMIN           | `admin@example.com`     | admin12345                            |
+| CUSTOMER           | `user@gmail.com` | userpassword |
+
 > Render's free tier sleeps after ~15 minutes idle. The first request can take a minute to wake it.
 
 ## Running locally
