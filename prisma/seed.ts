@@ -8,7 +8,9 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@example.com';
-  const adminPassword = process.env.ADMIN_PASSWORD ?? 'myadminpassword';
+  const adminPassword = process.env.ADMIN_PASSWORD ?? 'adminpassword';
+
+  const userPassword = process.env.USER_PASSWORD ?? 'userpassword';
 
   await prisma.user.upsert({
     where: { email: adminEmail },
@@ -27,8 +29,7 @@ async function main() {
     create: {
       email: 'user@gmail.com',
       phone: '0956587909',
-      passwordHash:
-        '$2b$10$eLQhdyMD9VS.phD2tZ7uauNaJbf1nBTUpczZgWETjIf5.1XQiTwwm',
+      passwordHash: await bcrypt.hash(userPassword, 10),
       name: 'user1',
       role: 'CUSTOMER',
     },
